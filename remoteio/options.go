@@ -125,7 +125,7 @@ func WithAttachment(filename string) WriteOption {
 // WithIfNotExists says to write only when the target does not exist.
 //
 // Checking with Exists before Write races, because another process can write
-// between those two calls. GCS preconditions and S3's If-None-Match are used as is,
+// between those two calls. GCS preconditions are used as is,
 // moving the decision to the storage side.
 func WithIfNotExists() WriteOption {
 	return func(o *WriteOptions) { o.IfNotExists = true }

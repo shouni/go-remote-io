@@ -168,7 +168,7 @@ func (r *Router) Copy(ctx context.Context, src, dst string, opts ...WriteOption)
 		if copier, ok := srcHandler.(Copier); ok {
 			err := copier.CopyTo(ctx, src, dst)
 			// Only ErrNotSupported falls back to the stream relay. Whether a server-side copy
-			// is possible can depend on the target (S3's CopyObject cannot be used above 5GB),
+			// is possible can depend on the target (a server-side copy API can have a size limit),
 			// and if implementations could not report that at run time, callers would have to
 			// carry "a different way of writing it, only when large".
 			if err == nil {

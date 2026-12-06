@@ -15,7 +15,7 @@ func TestScheme(t *testing.T) {
 		want string
 	}{
 		{"GCS", "gs://bucket/key", SchemeGCS},
-		{"S3", "s3://bucket/key", SchemeS3},
+		{"other scheme", "s3://bucket/key", "s3"},
 		{"file", "file:///tmp/a.txt", SchemeFile},
 		{"local relative path", "data/a.txt", ""},
 		{"local absolute path", "/tmp/a.txt", ""},
@@ -182,7 +182,6 @@ func TestNormalizeBucketName(t *testing.T) {
 	}{
 		{"  my-bucket  ", "my-bucket"},
 		{"gs://my-bucket/", "my-bucket"},
-		{"s3://my-bucket", "my-bucket"},
 		{"file://my-bucket", "my-bucket"},
 		{"/my-bucket/", "my-bucket"},
 		{"my-bucket", "my-bucket"},

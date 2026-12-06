@@ -16,8 +16,6 @@ import (
 const (
 	// SchemeGCS is the scheme name of Google Cloud Storage.
 	SchemeGCS = "gs"
-	// SchemeS3 is the scheme name of Amazon S3.
-	SchemeS3 = "s3"
 	// SchemeFile is the scheme name of file://.
 	SchemeFile = "file"
 
@@ -61,7 +59,7 @@ func BuildURI(scheme, bucket, object string) string {
 // (gs://bucket returns ("gs", "bucket", "")).
 //
 // The scheme is not fixed because Handler and Router are built scheme-independent.
-// If this hard-coded gs:// and s3://, a third party writing a handler for a new
+// If this hard-coded gs://, a third party writing a handler for a new
 // scheme would reimplement just the URI splitting, and its reading of "where the
 // bucket name begins" would drift from this function.
 func ParseURI(uri string) (scheme, bucket, object string, err error) {
@@ -120,7 +118,7 @@ func ParseObjectURI(scheme, uri string) (bucket, object string, err error) {
 func NormalizeBucketName(bucket string) string {
 	bucket = strings.TrimSpace(bucket)
 	// Drop them by prefixes derived from the known vocabulary, so as not to add more hard-coded schemes.
-	for _, scheme := range []string{SchemeGCS, SchemeS3, SchemeFile} {
+	for _, scheme := range []string{SchemeGCS, SchemeFile} {
 		bucket = strings.TrimPrefix(bucket, scheme+schemeSeparator)
 	}
 	return strings.Trim(bucket, "/")
@@ -130,7 +128,7 @@ func NormalizeBucketName(bucket string) string {
 // It returns the prefix as is when it already ends with the separator, or when it is the bucket root (gs://bucket).
 //
 // It always normalizes, because otherwise the same call would mean different things
-// per scheme: without normalization, GCS / S3 do a bare prefix match (`data` also
+// per scheme: without normalization, GCS does a bare prefix match (`data` also
 // hits `data-archive/`) while local walks a directory.
 // Router applies it before dispatch, but it is exported for calling handlers directly.
 func ListPrefix(uri string) string {
@@ -148,7 +146,7 @@ func ListPrefix(uri string) string {
 
 // Dir extracts the parent directory from a path or URI, ending with the separator.
 //
-// Remote URIs are not handled with net/url because gs:// / s3:// are not URLs. An
+// Remote URIs are not handled with net/url because gs:// is not a URL. An
 // object name is an arbitrary byte sequence, and spaces and ? are valid characters,
 // but rebuilt as a URL they turn into %20 and a query separator. ParseURI does not
 // decode, so a mangled URI points at a different key without an error.

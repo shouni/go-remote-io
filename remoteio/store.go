@@ -1,7 +1,7 @@
-// Package remoteio is a library that handles local files, GCS and S3 behind a single
+// Package remoteio is a library that handles local files and GCS behind a single
 // interface.
 //
-// The entry point is Store. Take one from the factory returned by gcs.New / s3.New,
+// The entry point is Store. Take one from the factory returned by gcs.New,
 // or assemble one yourself by lining up Handler values in NewStore.
 //
 //	factory, err := gcs.New(ctx)
@@ -15,7 +15,7 @@
 //
 // # Remote URIs are not URLs
 //
-// gs:// and s3:// are "scheme + bucket + raw key", not URLs. An object name is an
+// gs:// is "scheme + bucket + raw key", not a URL. An object name is an
 // arbitrary byte sequence, and spaces and ? are valid characters, but through
 // net/url they turn into %20 and a query separator. ParseURI does not decode, so a
 // mangled URI points at a different key without an error. Use neither net/url nor
@@ -198,7 +198,7 @@ func DeletePrefix(ctx context.Context, s PrefixDeleter, prefix string) (deleted 
 }
 
 // Factory owns the lifecycle of a storage client and can hand out a Store and a
-// Handler from it. gcs.ClientFactory and s3.ClientFactory implement it.
+// Handler from it. gcs.ClientFactory implements it.
 //
 // It also returns the Handler because bundling several clouds into one Store needs
 // the responsible scheme. If it returned only a Store, the bundling side would need

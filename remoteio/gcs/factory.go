@@ -98,7 +98,7 @@ func (f *ClientFactory) Handler() (remoteio.Handler, error) {
 }
 
 // Store returns a Store that handles gs:// and local paths
-// (s3:// is not registered, so it is clearly unsupported).
+// (any other scheme is not registered, so it is clearly unsupported).
 func (f *ClientFactory) Store() (remoteio.Store, error) {
 	handler, err := f.Handler()
 	if err != nil {

@@ -60,7 +60,7 @@ func (h fileHandler) Stat(ctx context.Context, uri string) (ObjectInfo, error) {
 }
 
 // List turns the URIs of the results back into the file:// form before returning them.
-// This matches the GCS / S3 handlers returning gs:// / s3:// URIs, so that a received
+// This matches the GCS handler returning gs:// URIs, so that a received
 // Entry can be passed as is to the next call.
 func (h fileHandler) List(ctx context.Context, uri string, opts ListOptions) iter.Seq2[Entry, error] {
 	path, err := toLocalPath(uri)

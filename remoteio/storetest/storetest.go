@@ -1,7 +1,7 @@
 // Package storetest provides a conformance test suite that checks whether a
 // remoteio.Handler implementation meets its contract.
 //
-// It follows the same idea as TestFS in testing/fstest. GCS, S3, local, memio and
+// It follows the same idea as TestFS in testing/fstest. GCS, local, memio and
 // third-party implementations all go through the same single suite.
 //
 //	func TestConformance(t *testing.T) {
@@ -51,7 +51,7 @@ type Fixture struct {
 	SupportsIfNotExists bool
 
 	// BucketScoped reports whether URIs have the form "scheme + bucket + key".
-	// gs:// / s3:// are true; file:// has a scheme but no notion of a bucket, so it is
+	// gs:// is true; file:// has a scheme but no notion of a bucket, so it is
 	// false. It selects what the "reject URIs with an empty object name" check applies to.
 	BucketScoped bool
 }

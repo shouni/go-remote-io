@@ -44,8 +44,8 @@ type Handler interface {
 	//
 	// Implementations must guarantee that the destination does not change unless the
 	// write succeeds. A truncated object must never be left behind by a failure part-way.
-	// Local meets this with a temporary file + rename, GCS by aborting via ctx
-	// cancellation, and S3 by aborting the multipart upload.
+	// Local meets this with a temporary file + rename, and GCS by aborting via ctx
+	// cancellation.
 	//
 	// When opts.IfNotExists is true, it returns an error containing ErrExist if the target already exists.
 	Write(ctx context.Context, uri string, src io.Reader, opts WriteOptions) error
@@ -89,7 +89,7 @@ type ObjectInfo struct {
 	ContentType string
 	// Metadata is the user-defined metadata written with WithMetadata.
 	// It is always nil on the local file system.
-	// S3 normalizes keys to lower case, so their case may differ from what was written.
+	// A remote store may normalize key case, so handlers must not promise the written case.
 	Metadata map[string]string
 }
 

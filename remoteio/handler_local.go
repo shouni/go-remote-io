@@ -68,7 +68,7 @@ func (localHandler) Stat(_ context.Context, path string) (ObjectInfo, error) {
 
 // List enumerates what is under path.
 //
-// Without a delimiter it lists only files, recursively. GCS / S3 listings return
+// Without a delimiter it lists only files, recursively. GCS listings return
 // everything under the prefix recursively, so if local alone stopped at the direct
 // children, the same call would mean different things per scheme, and the caller
 // could not see the difference. With a delimiter it lists only the direct children

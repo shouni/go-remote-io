@@ -1,7 +1,7 @@
 // Package memio provides an in-memory remoteio.Handler.
 //
 // It is meant to stand in for remote storage in tests. It needs no docker,
-// credentials or network, and meets the same contract as the GCS / S3 handlers
+// credentials or network, and meets the same contract as the GCS handler
 // (running it through storetest.TestHandler is the evidence).
 //
 // Before it existed, every consuming repository hand-wrote fakes for Open / List /
@@ -67,7 +67,7 @@ type Option func(*Handler)
 
 // WithScheme sets the scheme name handled (DefaultScheme by default).
 //
-// Pass gs or s3 and it behaves as a handler for that scheme, so consumers' tests can
+// Pass gs and it behaves as a handler for that scheme, so consumers' tests can
 // write the same URIs as production.
 func WithScheme(scheme string) Option {
 	return func(h *Handler) { h.scheme = scheme }
@@ -219,7 +219,7 @@ func (h *Handler) Stat(_ context.Context, uri string) (remoteio.ObjectInfo, erro
 
 // List enumerates what is under the prefix.
 //
-// Delimiter handling matches GCS / S3. If this drifted from the real thing, every test
+// Delimiter handling matches GCS. If this drifted from the real thing, every test
 // using this package would lose its meaning, so it is the crux of the implementation.
 func (h *Handler) List(_ context.Context, uri string, opts remoteio.ListOptions) iter.Seq2[remoteio.Entry, error] {
 	uri = remoteio.ListPrefix(uri)
